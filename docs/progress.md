@@ -10,9 +10,20 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [security](security
 
 | | |
 |---|---|
-| **Phase** | M0: planning |
+| **Phase** | M0 docs done; M1 started (app shell). M0 model benchmarks deferred: no Android test phone yet |
 | **Last updated** | 30 Nov 2026 |
-| **Next step** | Finish M0 benchmarks, then start M1 |
+| **Next step** | M1: fonts (Bricolage Grotesque, Mukta), 18+ age gate, then encrypted SQLite + Drizzle schema |
+
+## Notes for whoever picks this up
+
+- Expo SDK 58, React Native 0.88, Expo Router. Screens live in `src/app/`; `@/*` maps to `src/*`.
+- Read `AGENTS.md` before touching Expo APIs: use `npx expo install`, check versioned docs, never hand-edit `android/`/`ios/`.
+- `.npmrc` sets `legacy-peer-deps=true` because ESLint install hit a `react-dom` peer conflict. Revisit when upgrading Expo.
+- `npm audit` shows 3 moderate issues; CI fails only on high.
+- Checks before any commit: `npm run lint`, `npm run typecheck`. Android bundle check: `npx expo export --platform android --output-dir dist` (then delete `dist`).
+- No hex values in components: add colours to `src/theme/theme.ts`.
+- Commits go out under the owner's name only, with no AI co-author lines.
+- Google Photos Wardrobe already scans galleries in India; lead with reasons and Indian wear (see [competitors.md](competitors.md)).
 
 ## Milestones
 
