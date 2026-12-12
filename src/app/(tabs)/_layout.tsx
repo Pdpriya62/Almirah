@@ -10,6 +10,8 @@ export default function TabsLayout() {
         headerTintColor: t.colors.ink,
         headerShadowVisible: false,
         headerTitleAlign: 'left',
+        headerTitleStyle: { fontFamily: t.type.h3.fontFamily, fontWeight: t.type.h3.fontWeight },
+        tabBarLabelStyle: { fontFamily: t.type.micro.fontFamily },
         tabBarStyle: { backgroundColor: t.colors.surface, borderTopColor: t.colors.line },
         tabBarActiveTintColor: t.colors.ink,
         tabBarInactiveTintColor: t.colors.inkMuted,

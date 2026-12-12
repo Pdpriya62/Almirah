@@ -1,5 +1,5 @@
 // Design tokens from docs/frontend.md. Components read these; no hex values in components.
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 const light = {
   surface: '#F3F4F7', // Chalk
@@ -25,15 +25,20 @@ const dark: typeof light = {
   line: '#2B3263',
 };
 
-// Ratio 1.25, base 16. Never below 12.
+// Fonts are embedded by the expo-font plugin in app.json (needs a dev build; Expo Go falls back to system font).
+// iOS reads the family name from the font file; Android uses the fontFamily declared in app.json.
+const heading = Platform.select({ ios: 'Bricolage Grotesque', default: 'BricolageGrotesque' });
+const bodyFont = 'Mukta';
+
+// Ratio 1.25, base 16. Never below 12. Headings weight 700; Mukta ships 400 and 700 only.
 const type = {
-  display: { fontSize: 39, lineHeight: 44 },
-  h1: { fontSize: 31, lineHeight: 36 },
-  h2: { fontSize: 25, lineHeight: 30 },
-  h3: { fontSize: 20, lineHeight: 26 },
-  body: { fontSize: 16, lineHeight: 24 },
-  small: { fontSize: 14, lineHeight: 20 },
-  micro: { fontSize: 12, lineHeight: 16 },
+  display: { fontFamily: heading, fontWeight: '700', fontSize: 39, lineHeight: 44 },
+  h1: { fontFamily: heading, fontWeight: '700', fontSize: 31, lineHeight: 36 },
+  h2: { fontFamily: heading, fontWeight: '700', fontSize: 25, lineHeight: 30 },
+  h3: { fontFamily: heading, fontWeight: '700', fontSize: 20, lineHeight: 26 },
+  body: { fontFamily: bodyFont, fontSize: 16, lineHeight: 24 },
+  small: { fontFamily: bodyFont, fontSize: 14, lineHeight: 20 },
+  micro: { fontFamily: bodyFont, fontSize: 12, lineHeight: 16 },
 } as const;
 
 const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48, screen: 20 } as const;

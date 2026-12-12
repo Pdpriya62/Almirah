@@ -10,9 +10,9 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [security](security
 
 | | |
 |---|---|
-| **Phase** | M0 docs done; M1 started (app shell). M0 model benchmarks deferred: no Android test phone yet |
-| **Last updated** | 30 Nov 2026 |
-| **Next step** | M1: fonts (Bricolage Grotesque, Mukta), 18+ age gate, then encrypted SQLite + Drizzle schema |
+| **Phase** | M0 docs done; M1 in progress (app shell, fonts, age gate). M0 model benchmarks deferred: no Android test phone yet |
+| **Last updated** | 10 Dec 2026 |
+| **Next step** | M1: encrypted SQLite (SQLCipher) + Drizzle schema, migration, seed data |
 
 ## Notes for whoever picks this up
 
@@ -22,6 +22,8 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [security](security
 - `npm audit` shows 3 moderate issues; CI fails only on high.
 - Checks before any commit: `npm run lint`, `npm run typecheck`. Android bundle check: `npx expo export --platform android --output-dir dist` (then delete `dist`).
 - No hex values in components: add colours to `src/theme/theme.ts`.
+- Fonts are embedded by the `expo-font` config plugin, so they only show in a development build (`npx expo run:android`); Expo Go falls back to the system font. Use `t.type.*` for text styles, which carry the font family.
+- Age gate: root `_layout.tsx` guards `(tabs)` with `Stack.Protected` on the answer stored by `src/lib/ageGate.ts`. To see the gate again on a device, clear app data.
 - Commits go out under the owner's name only, with no AI co-author lines.
 - Google Photos Wardrobe already scans galleries in India; lead with reasons and Indian wear (see [competitors.md](competitors.md)).
 
@@ -75,3 +77,4 @@ Full checklist by milestone: [todo.md](todo.md).
 | 30 Nov 2026 | Initial planning docs; added security.md and progress.md; added hex CHECK on local `items.primary_hex` |
 | 30 Nov 2026 | Added todo.md; moved task lists out of progress.md |
 | 30 Nov 2026 | Repo created; docs moved to `docs/`; Expo SDK 58 app shell with 4 tabs, theme tokens, ESLint, CI |
+| 10 Dec 2026 | Fonts embedded via `expo-font` plugin (Bricolage Grotesque 700, Mukta 400/700); 18+ age gate; shared `Button` component |

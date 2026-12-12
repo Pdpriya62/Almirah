@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Button } from '@/components/Button';
 import { useTheme } from '@/theme/theme';
 
 type Props = { message: string; actionLabel?: string; onAction?: () => void };
@@ -9,21 +10,7 @@ export function EmptyState({ message, actionLabel, onAction }: Props) {
   return (
     <View style={[styles.wrap, { padding: t.space.screen, gap: t.space.xl }]}>
       <Text style={[t.type.body, { color: t.colors.ink, textAlign: 'center' }]}>{message}</Text>
-      {actionLabel && onAction ? (
-        <Pressable
-          accessibilityRole="button"
-          onPress={onAction}
-          style={{
-            backgroundColor: t.colors.action,
-            borderRadius: t.radius.pill,
-            minHeight: t.touchTarget,
-            paddingHorizontal: t.space.xl,
-            justifyContent: 'center',
-          }}
-        >
-          <Text style={[t.type.body, { color: t.colors.onAction, fontWeight: '700' }]}>{actionLabel}</Text>
-        </Pressable>
-      ) : null}
+      {actionLabel && onAction ? <Button label={actionLabel} onPress={onAction} /> : null}
     </View>
   );
 }

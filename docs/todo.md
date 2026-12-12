@@ -32,7 +32,7 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 - [x] Create repo per [architecture.md §9](architecture.md#9-repository-layout-planned); move docs into `docs/`
 - [ ] Expo dev build with the chosen ML runtime running one model (week-1 prototype)
 - [x] `theme.ts`: colour (light/dark), type scale, spacing, radius tokens
-- [ ] Subset fonts: Bricolage Grotesque, Mukta (Latin + Devanagari)
+- [ ] Subset fonts: Bricolage Grotesque, Mukta (Latin + Devanagari). Not done yet: the shipped Google Fonts files only cover Latin (Bricolage) and Latin + Devanagari (Mukta), about 0.9 MB for the 3 faces; revisit in the M6 size pass
 - [x] CI: ESLint, `tsc --noEmit`, `npm audit`, gitleaks (add Jest when first tests land)
 - [ ] Pre-commit hook: gitleaks, lint
 - [ ] Dependabot or Renovate
@@ -51,9 +51,9 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 ### App shell
 - [x] Expo Router with 4 tabs: Today, Wardrobe, Buy next, Me
 - [x] Theme hook (`useTheme`), light and dark themes
-- [ ] Fonts via `expo-font`: Bricolage Grotesque, Mukta
-- [ ] 18+ age gate in onboarding
-- [ ] Shared components: button, chip, bottom sheet, toast, EmptyState, PrivacyBadge
+- [x] Fonts via `expo-font` config plugin: Bricolage Grotesque 700, Mukta 400/700 (needs a dev build; Expo Go shows the system font)
+- [x] 18+ age gate in onboarding (`src/app/age-gate.tsx`; answer in `expo-secure-store`; an under-18 answer is final)
+- [ ] Shared components: chip, bottom sheet, toast, PrivacyBadge (Button and EmptyState done)
 - [ ] Deep-link parameter validation
 
 ### Manual add

@@ -25,7 +25,46 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "BricolageGrotesque",
+                "fontDefinitions": [
+                  {
+                    "path": "node_modules/@expo-google-fonts/bricolage-grotesque/700Bold/BricolageGrotesque_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              },
+              {
+                "fontFamily": "Mukta",
+                "fontDefinitions": [
+                  {
+                    "path": "node_modules/@expo-google-fonts/mukta/400Regular/Mukta_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/mukta/700Bold/Mukta_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          },
+          "ios": {
+            "fonts": [
+              "node_modules/@expo-google-fonts/bricolage-grotesque/700Bold/BricolageGrotesque_700Bold.ttf",
+              "node_modules/@expo-google-fonts/mukta/400Regular/Mukta_400Regular.ttf",
+              "node_modules/@expo-google-fonts/mukta/700Bold/Mukta_700Bold.ttf"
+            ]
+          }
+        }
+      ],
+      "expo-secure-store"
     ],
     "scheme": "almari",
     "experiments": {
