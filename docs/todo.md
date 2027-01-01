@@ -43,11 +43,11 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 - [x] `expo-sqlite` with SQLCipher; key generated and stored in `expo-secure-store` (`src/db/client.ts`; refuses to run without SQLCipher)
 - [x] Drizzle schema matching [database.md §3](database.md#3-on-device-schema-sqlite) (`src/db/schema.ts`)
 - [x] Init migration (`src/db/migrations/0000_init.sql`; drizzle-kit numbers from 0000), run by `useMigrations` in the root layout
-- [ ] Schema-version guard and pre-migration backup copy
-- [ ] Seed data: `occasions`, category taxonomy, `rules_config` v1, `festival_events` (next 2 years)
-- [x] UUIDv7 ids, `created_at`/`updated_at` helpers (`newId`, `nowIso` in `src/db/client.ts`)
-- [ ] Soft delete helpers
-- [ ] Repository functions for items and garment units (parameterised queries only)
+- [x] Schema-version guard and pre-migration backup copy (`src/db/migrationState.ts`, `src/db/client.ts`)
+- [x] Seed data: `occasions`, `rules_config` v1, `festival_events` for 2027 and 2028 (`0001_seed.sql`); category taxonomy (`src/db/taxonomy.ts`)
+- [x] UUIDv7 ids, `created_at`/`updated_at` helpers (`newId` in `src/db/client.ts`, `nowIso` in `src/db/repository.ts`)
+- [x] Soft delete helpers (`deleteItem`, `deleteUnit`)
+- [x] Repository functions for items and garment units (`src/db/repository.ts`, parameterised queries only)
 - [ ] Verify DB file can't be opened with plain `sqlite3`
 
 ### App shell
@@ -78,10 +78,10 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 - [ ] SetTile for composite units
 
 ### Me
-- [ ] Privacy centre: storage used, Delete all data (wipe rows, cutouts, hashes; rotate key)
+- [ ] Privacy centre: storage used, Delete all data (wipe rows, cutouts, hashes, `almari.backup.db`; rotate key)
 
 ### Tests
-- [ ] Repository and migration tests
+- [x] Repository and migration tests (`src/db/db.test.ts`)
 - [ ] Colour extraction and naming tests
 - [ ] Screen-reader labels name colours in words
 

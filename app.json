@@ -70,7 +70,8 @@
         {
           "useSQLCipher": true
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "scheme": "almari",
     "experiments": {

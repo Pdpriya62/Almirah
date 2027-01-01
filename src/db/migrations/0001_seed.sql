@@ -1,0 +1,61 @@
+-- Seed data (docs/database.md §9). Ids are fixed, not UUIDs, so they match on every device.
+INSERT INTO occasions (id, key, label, formality_min, formality_max, prefers_indian) VALUES
+('college', 'college', 'College', 1, 3, 0),
+('office', 'office', 'Office', 3, 4, 0),
+('casual', 'casual', 'Casual', 1, 2, 0),
+('party', 'party', 'Party', 3, 5, 0),
+('puja', 'puja', 'Puja', 3, 4, 1),
+('wedding_guest', 'wedding_guest', 'Wedding guest', 4, 5, 1),
+('festive', 'festive', 'Festive', 3, 5, 1),
+('travel', 'travel', 'Travel', 1, 2, 0);
+--> statement-breakpoint
+-- Dates: drikpanchang.com for New Delhi, read 1 Jan 2027. Eid dates can move by a day with the moon.
+INSERT INTO festival_events (id, key, label, date, region) VALUES
+('lohri_2027', 'lohri', 'Lohri', '2027-01-14', 'north'),
+('lohri_2028', 'lohri', 'Lohri', '2028-01-14', 'north'),
+('makar_sankranti_2027', 'makar_sankranti', 'Makar Sankranti', '2027-01-15', NULL),
+('makar_sankranti_2028', 'makar_sankranti', 'Makar Sankranti', '2028-01-15', NULL),
+('pongal_2027', 'pongal', 'Pongal', '2027-01-15', 'tamil_nadu'),
+('pongal_2028', 'pongal', 'Pongal', '2028-01-15', 'tamil_nadu'),
+('eid_al_fitr_2027', 'eid_al_fitr', 'Eid al-Fitr', '2027-03-10', NULL),
+('eid_al_fitr_2028', 'eid_al_fitr', 'Eid al-Fitr', '2028-02-27', NULL),
+('holi_2027', 'holi', 'Holi', '2027-03-22', NULL),
+('holi_2028', 'holi', 'Holi', '2028-03-11', NULL),
+('ugadi_2027', 'ugadi', 'Ugadi', '2027-04-07', 'karnataka_andhra_telangana'),
+('ugadi_2028', 'ugadi', 'Ugadi', '2028-03-27', 'karnataka_andhra_telangana'),
+('gudi_padwa_2027', 'gudi_padwa', 'Gudi Padwa', '2027-04-07', 'maharashtra'),
+('gudi_padwa_2028', 'gudi_padwa', 'Gudi Padwa', '2028-03-27', 'maharashtra'),
+('baisakhi_2027', 'baisakhi', 'Baisakhi', '2027-04-14', 'north'),
+('baisakhi_2028', 'baisakhi', 'Baisakhi', '2028-04-13', 'north'),
+('eid_al_adha_2027', 'eid_al_adha', 'Eid al-Adha', '2027-05-17', NULL),
+('eid_al_adha_2028', 'eid_al_adha', 'Eid al-Adha', '2028-05-05', NULL),
+('varalakshmi_vrat_2027', 'varalakshmi_vrat', 'Varalakshmi Vrat', '2027-08-13', 'south'),
+('varalakshmi_vrat_2028', 'varalakshmi_vrat', 'Varalakshmi Vrat', '2028-08-04', 'south'),
+('raksha_bandhan_2027', 'raksha_bandhan', 'Raksha Bandhan', '2027-08-17', NULL),
+('raksha_bandhan_2028', 'raksha_bandhan', 'Raksha Bandhan', '2028-08-05', NULL),
+('janmashtami_2027', 'janmashtami', 'Janmashtami', '2027-08-25', NULL),
+('janmashtami_2028', 'janmashtami', 'Janmashtami', '2028-08-13', NULL),
+('ganesh_chaturthi_2027', 'ganesh_chaturthi', 'Ganesh Chaturthi', '2027-09-04', NULL),
+('ganesh_chaturthi_2028', 'ganesh_chaturthi', 'Ganesh Chaturthi', '2028-08-23', NULL),
+('onam_2027', 'onam', 'Onam', '2027-09-12', 'kerala'),
+('onam_2028', 'onam', 'Onam', '2028-09-01', 'kerala'),
+('navratri_2027', 'navratri', 'Navratri begins', '2027-09-30', NULL),
+('navratri_2028', 'navratri', 'Navratri begins', '2028-09-19', NULL),
+('durga_ashtami_2027', 'durga_ashtami', 'Durga Ashtami', '2027-10-07', NULL),
+('durga_ashtami_2028', 'durga_ashtami', 'Durga Ashtami', '2028-09-26', NULL),
+('dussehra_2027', 'dussehra', 'Dussehra', '2027-10-09', NULL),
+('dussehra_2028', 'dussehra', 'Dussehra', '2028-09-27', NULL),
+('karwa_chauth_2027', 'karwa_chauth', 'Karwa Chauth', '2027-10-18', 'north'),
+('karwa_chauth_2028', 'karwa_chauth', 'Karwa Chauth', '2028-10-07', 'north'),
+('diwali_2027', 'diwali', 'Diwali', '2027-10-29', NULL),
+('diwali_2028', 'diwali', 'Diwali', '2028-10-17', NULL),
+('chhath_puja_2027', 'chhath_puja', 'Chhath Puja', '2027-11-04', 'bihar'),
+('chhath_puja_2028', 'chhath_puja', 'Chhath Puja', '2028-10-23', 'bihar'),
+('christmas_2027', 'christmas', 'Christmas', '2027-12-25', NULL),
+('christmas_2028', 'christmas', 'Christmas', '2028-12-25', NULL);
+--> statement-breakpoint
+-- Starting values, to be tuned with real users (docs/architecture.md §5.4).
+INSERT INTO rules_config (key, version, value_json, updated_at) VALUES
+('weights', 1, '{"colour_harmony":1,"colour_count":0.6,"pattern_mixing":0.8,"statement_piece":0.5,"formality_match":1,"shoe_bag":0.4,"metal":0.3,"weather_fit":0.9,"indian_pairing":0.8,"freshness":0.5,"taste":0.5}', '2027-01-01T00:00:00.000Z'),
+('thresholds', 1, '{"max_accent_colours":3,"max_bold_prints":1,"max_formality_spread":1,"repeat_days":7,"unworn_days":60,"today_min_items":8,"gap_min_items":12}', '2027-01-01T00:00:00.000Z'),
+('templates', 1, '{"western":{"required":["top","bottom","shoes"],"optional":["layer","bag","accessory"]},"western_dress":{"required":["dress","shoes"],"optional":["layer","bag","accessory"]},"kurta_set":{"required":["kurta","bottom","footwear"],"optional":["dupatta","jewellery"]},"saree":{"required":["saree","blouse","footwear"],"optional":["jewellery","bag"]},"lehenga":{"required":["lehenga","choli","dupatta","footwear"],"optional":["jewellery"]},"menswear_ethnic":{"required":["kurta_or_sherwani","bottom","footwear"],"optional":["jacket"]}}', '2027-01-01T00:00:00.000Z');

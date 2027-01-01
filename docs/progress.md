@@ -10,9 +10,9 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [security](security
 
 | | |
 |---|---|
-| **Phase** | M0 docs done; M1 in progress (app shell, fonts, age gate, encrypted DB and schema). M0 model benchmarks deferred: no Android test phone yet |
-| **Last updated** | 12 Dec 2026 |
-| **Next step** | M1: run the encrypted DB on a dev build and confirm `sqlite3` can't open the file; then seed data, repository functions, soft delete helpers |
+| **Phase** | M0 docs done; M1 in progress (app shell, fonts, age gate, encrypted DB and schema, seed data, repository). M0 model benchmarks deferred: no Android test phone yet |
+| **Last updated** | 1 Jan 2027 |
+| **Next step** | M1: run the encrypted DB on a dev build and confirm `sqlite3` can't open the file; check the pre-migration backup there too; then manual add and the wardrobe grid |
 
 ## Notes for whoever picks this up
 
@@ -82,3 +82,4 @@ Full checklist by milestone: [todo.md](todo.md).
 | 30 Nov 2026 | Repo created; docs moved to `docs/`; Expo SDK 58 app shell with 4 tabs, theme tokens, ESLint, CI |
 | 10 Dec 2026 | Fonts embedded via `expo-font` plugin (Bricolage Grotesque 700, Mukta 400/700); 18+ age gate; shared `Button` component |
 | 12 Dec 2026 | Encrypted SQLite (SQLCipher, raw 256-bit key in `expo-secure-store`); Drizzle schema for all 18 tables; init migration; UUIDv7 ids; `npm test` in CI |
+| 1 Jan 2027 | Seed migration (occasions, 2027-2028 festivals, rules v1); category taxonomy; item and set repository with soft delete; downgrade guard and encrypted pre-migration backup (not yet run on a device); DB open errors show a screen; Expo packages updated |

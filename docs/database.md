@@ -393,6 +393,6 @@ Bundled with the app and loaded by migration: `occasions`, `festival_events` (ne
 
 ## 10. Migrations
 
-- Migration files are numbered (`0001_init.sql`, `0002_...`). The app runs pending migrations on start inside a transaction.
-- A schema-version row guards against downgrades.
-- Before a migration that rewrites `items`, the app copies the database file to a backup path and deletes it after a successful launch.
+- Migration files are numbered (`0000_init.sql`, `0001_seed.sql`, ...). The app runs pending migrations on start inside a transaction.
+- On open, the last row of `__drizzle_migrations` is compared with the bundled journal. A database from a newer app version is refused.
+- Before any migration of an existing database, the app copies it to `almari.backup.db` with the same encryption key. The next launch with nothing to migrate deletes the copy. Restoring from it is manual.

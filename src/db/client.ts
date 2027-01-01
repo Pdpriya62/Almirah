@@ -2,10 +2,14 @@
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { getRandomBytes } from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
-import { openDatabaseSync } from 'expo-sqlite';
+import { backupDatabaseSync, deleteDatabaseSync, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { uuidv7 } from '@/lib/uuidv7';
+import journal from './migrations/meta/_journal.json';
+import { migrationState } from './migrationState';
 import * as schema from './schema';
 
+const DB_NAME = 'almari.db';
+const BACKUP_NAME = 'almari.backup.db';
 const KEY_NAME = 'db_key_v1';
 // THIS_DEVICE_ONLY keeps the key out of backups; AFTER_FIRST_UNLOCK lets background scans write.
 const KEY_OPTS = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
@@ -23,8 +27,8 @@ function databaseKey(): string {
   return key;
 }
 
-function open() {
-  const sqlite = openDatabaseSync('almari.db');
+function open(name: string) {
+  const sqlite = openDatabaseSync(name);
   // Key must be the first statement. Raw 256-bit key: skips the passphrase KDF a random key does not need.
   sqlite.execSync(`PRAGMA key = "x'${databaseKey()}'"`);
   // Without SQLCipher, PRAGMA key is silently ignored: refuse to run rather than store data in plain text.
@@ -38,11 +42,48 @@ function open() {
   return sqlite;
 }
 
-const connect = () => drizzle(open(), { schema });
+function lastMigration(sqlite: SQLiteDatabase): number | null {
+  const migrated = sqlite.getFirstSync("SELECT 1 FROM sqlite_master WHERE name = '__drizzle_migrations'");
+  if (!migrated) return null;
+  return sqlite.getFirstSync<{ at: number | null }>('SELECT max(created_at) AS at FROM __drizzle_migrations')?.at ?? null;
+}
+
+function deleteBackup() {
+  try {
+    deleteDatabaseSync(BACKUP_NAME);
+  } catch {
+    // Throws when there is no backup, which is the usual case.
+  }
+}
+
+// The backup stays until a launch with nothing left to migrate.
+function prepareMigration(sqlite: SQLiteDatabase) {
+  const state = migrationState(lastMigration(sqlite), journal);
+  if (state === 'new') return;
+  deleteBackup();
+  if (state === 'current') return;
+  const backup = open(BACKUP_NAME); // same key, so the copy is encrypted too
+  try {
+    backupDatabaseSync({
+      sourceDatabase: sqlite,
+      sourceDatabaseName: 'main',
+      destDatabase: backup,
+      destDatabaseName: 'main',
+    });
+  } finally {
+    backup.closeSync();
+  }
+}
+
+function connect() {
+  const sqlite = open(DB_NAME);
+  prepareMigration(sqlite);
+  return drizzle(sqlite, { schema });
+}
+
 let db: ReturnType<typeof connect> | undefined;
 
 // Opened on first call, not on import, so the root layout can catch a failure and show it.
 export const getDb = () => (db ??= connect());
 
 export const newId = () => uuidv7(Date.now(), getRandomBytes(10));
-export const nowIso = () => new Date().toISOString();
