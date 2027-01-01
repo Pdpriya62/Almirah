@@ -49,10 +49,16 @@ function App({ db }: { db: ReturnType<typeof getDb> }) {
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: t.colors.surface },
+          headerStyle: { backgroundColor: t.colors.surface },
+          headerTintColor: t.colors.ink,
+          headerTitleStyle: { fontFamily: t.type.h3.fontFamily, fontWeight: t.type.h3.fontWeight },
+          headerShadowVisible: false,
         }}
       >
         <Stack.Protected guard={adult}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="item/new" options={{ headerShown: true, title: 'Add an item' }} />
+          <Stack.Screen name="item/[id]" options={{ headerShown: true, title: '' }} />
         </Stack.Protected>
         <Stack.Protected guard={!adult}>
           <Stack.Screen name="age-gate" />

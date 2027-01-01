@@ -14,6 +14,8 @@ import {
 // expo-sqlite reads and writes BLOBs as Uint8Array (no Node Buffer in React Native).
 const bytes = customType<{ data: Uint8Array }>({ dataType: () => 'blob' });
 
+export const PATTERNS = ['solid', 'stripe', 'check', 'print', 'embroidery', 'floral', 'geometric', 'other'] as const;
+
 const timestamps = {
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull(),
@@ -59,9 +61,7 @@ export const items = sqliteTable(
     primaryB: real('primary_b').notNull(),
     secondaryHex: text('secondary_hex'),
     colorName: text('color_name').notNull(),
-    pattern: text('pattern', {
-      enum: ['solid', 'stripe', 'check', 'print', 'embroidery', 'floral', 'geometric', 'other'],
-    })
+    pattern: text('pattern', { enum: PATTERNS })
       .notNull()
       .default('solid'),
     formality: integer('formality').notNull(),

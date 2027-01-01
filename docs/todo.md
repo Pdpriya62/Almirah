@@ -48,23 +48,23 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 - [x] UUIDv7 ids, `created_at`/`updated_at` helpers (`newId` in `src/db/client.ts`, `nowIso` in `src/db/repository.ts`)
 - [x] Soft delete helpers (`deleteItem`, `deleteUnit`)
 - [x] Repository functions for items and garment units (`src/db/repository.ts`, parameterised queries only)
-- [ ] Verify DB file can't be opened with plain `sqlite3`
+- [x] Verify DB file can't be opened with plain `sqlite3` (Android 16 emulator, 1 Jan 2027; upgrade and encrypted backup checked too)
 
 ### App shell
 - [x] Expo Router with 4 tabs: Today, Wardrobe, Buy next, Me
 - [x] Theme hook (`useTheme`), light and dark themes
 - [x] Fonts via `expo-font` config plugin: Bricolage Grotesque 700, Mukta 400/700 (needs a dev build; Expo Go shows the system font)
 - [x] 18+ age gate in onboarding (`src/app/age-gate.tsx`; answer in `expo-secure-store`; an under-18 answer is final)
-- [ ] Shared components: chip, bottom sheet, toast, PrivacyBadge (Button and EmptyState done)
+- [ ] Shared components: bottom sheet, toast, PrivacyBadge (Button, Chip and EmptyState done)
 - [ ] Deep-link parameter validation
 
 ### Manual add
-- [ ] Camera and photo-picker entry (FAB on Wardrobe)
+- [x] Camera and photo-picker entry (Add button on Wardrobe, `src/app/item/new.tsx`)
 - [ ] Bulk import: pick up to 20 photos at once, cut out all of them, review in the confirm deck
 - [ ] Background removal / crop to cutout (decide Q7)
 - [ ] Colour extraction: k-means in CIELAB on mask, colour naming
-- [ ] Edit sheet: name, category, colour, pattern, formality, warmth, season
-- [ ] Save cutout (WebP with alpha, 768 px) and thumbnail (256 px) to app-private storage
+- [x] Edit form: name, category, colour, pattern, formality, warmth, season (`src/components/ItemForm.tsx`; colour is picked by hand until extraction lands)
+- [x] Save photo (WebP, 768 px) and thumbnail (256 px) to app-private storage (`src/lib/itemImages.ts`; background stays until Q7)
 
 ### Starter basics
 - [ ] Catalogue of ready-made basics (white shirt, blue jeans, plain kurta, etc.) the user can tap to add
@@ -72,9 +72,9 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 - [ ] Reuse basics images as gap-finder archetype previews (M5)
 
 ### Wardrobe
-- [ ] Grid with FlashList, unframed cutouts
-- [ ] Filters: category, colour, occasion, season, unworn 60+ days
-- [ ] Item detail (S9): wear stats, Edit, Archive, Delete
+- [x] Grid with FlashList, unframed images
+- [ ] Filters: colour, occasion, season (category group, unworn 60+ days and archived done)
+- [x] Item detail (S9): wear count, Edit, Archive, Delete (`src/app/item/[id].tsx`)
 - [ ] SetTile for composite units
 
 ### Me
@@ -83,7 +83,7 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 ### Tests
 - [x] Repository and migration tests (`src/db/db.test.ts`)
 - [ ] Colour extraction and naming tests
-- [ ] Screen-reader labels name colours in words
+- [x] Screen-reader labels name colours in words (`src/lib/itemText.test.ts`)
 
 ## M2: Rule engine and Today
 

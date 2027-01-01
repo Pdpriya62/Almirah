@@ -16,4 +16,8 @@ export type Category = (typeof CATEGORIES)[keyof typeof CATEGORIES][number];
 
 const all: ReadonlySet<string> = new Set(Object.values(CATEGORIES).flat());
 
+const indian: ReadonlySet<string> = new Set([...CATEGORIES.indianWear, 'jutti', 'kolhapuri', 'jhumka']);
+
+export const isIndianWear = (category: Category) => indian.has(category);
+
 export const isCategory = (value: string): value is Category => all.has(value);

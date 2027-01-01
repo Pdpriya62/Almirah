@@ -71,7 +71,16 @@
           "useSQLCipher": true
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Almari uses the photos you choose to build your wardrobe. They stay on this phone.",
+          "cameraPermission": "Almari uses the camera to add clothes to your wardrobe. Photos stay on this phone.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "scheme": "almari",
     "experiments": {

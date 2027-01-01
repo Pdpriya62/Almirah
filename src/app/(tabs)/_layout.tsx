@@ -15,6 +15,7 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: t.colors.surface, borderTopColor: t.colors.line },
         tabBarActiveTintColor: t.colors.ink,
         tabBarInactiveTintColor: t.colors.inkMuted,
+        tabBarIcon: () => null, // no icon set yet; the default is a broken glyph
         sceneStyle: { backgroundColor: t.colors.surface },
       }}
     >

@@ -12,7 +12,7 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [security](security
 |---|---|
 | **Phase** | M0 docs done; M1 in progress (app shell, fonts, age gate, encrypted DB and schema, seed data, repository). M0 model benchmarks deferred: no Android test phone yet |
 | **Last updated** | 1 Jan 2027 |
-| **Next step** | M1: run the encrypted DB on a dev build and confirm `sqlite3` can't open the file; check the pre-migration backup there too; then manual add and the wardrobe grid |
+| **Next step** | M1: decide Q7 (background removal), then bulk import, colour extraction, starter basics, Delete all data |
 
 ## Notes for whoever picks this up
 
@@ -24,6 +24,7 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [security](security
 - The DB only opens in a development build: SQLCipher isn't in Expo Go, and `getDb()` in `src/db/client.ts` throws rather than store data unencrypted. It opens on first call, not on import, so the root layout can show the error screen.
 - Tests: `npm test` runs `src/**/*.test.ts` with Node's built-in runner. Keep tested code free of React Native imports, or add Jest when that's needed.
 - Checks before any commit: `npm run lint`, `npm run typecheck`. Android bundle check: `npx expo export --platform android --output-dir dist` (then delete `dist`).
+- Windows: native builds fail when the repo path is long (260-character limit in CMake). Debug builds work from a short path such as `C:\almari`; release builds were still too long from `C:\alm`, so use EAS for those.
 - No hex values in components: add colours to `src/theme/theme.ts`.
 - Fonts are embedded by the `expo-font` config plugin, so they only show in a development build (`npx expo run:android`); Expo Go falls back to the system font. Use `t.type.*` for text styles, which carry the font family.
 - Age gate: root `_layout.tsx` guards `(tabs)` with `Stack.Protected` on the answer stored by `src/lib/ageGate.ts`. To see the gate again on a device, clear app data.
@@ -82,4 +83,5 @@ Full checklist by milestone: [todo.md](todo.md).
 | 30 Nov 2026 | Repo created; docs moved to `docs/`; Expo SDK 58 app shell with 4 tabs, theme tokens, ESLint, CI |
 | 10 Dec 2026 | Fonts embedded via `expo-font` plugin (Bricolage Grotesque 700, Mukta 400/700); 18+ age gate; shared `Button` component |
 | 12 Dec 2026 | Encrypted SQLite (SQLCipher, raw 256-bit key in `expo-secure-store`); Drizzle schema for all 18 tables; init migration; UUIDv7 ids; `npm test` in CI |
-| 1 Jan 2027 | Seed migration (occasions, 2027-2028 festivals, rules v1); category taxonomy; item and set repository with soft delete; downgrade guard and encrypted pre-migration backup (not yet run on a device); DB open errors show a screen; Expo packages updated |
+| 1 Jan 2027 | Seed migration (occasions, 2027-2028 festivals, rules v1); category taxonomy; item and set repository with soft delete; downgrade guard and encrypted pre-migration backup (both checked on an Android 16 emulator); DB open errors show a screen; Expo packages updated |
+| 1 Jan 2027 | Manual add (camera or picker), edit form, wardrobe grid with filters, item detail with archive and delete; microphone permission blocked; whole flow checked on an Android 16 emulator, light and dark |
