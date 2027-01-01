@@ -10,16 +10,19 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [security](security
 
 | | |
 |---|---|
-| **Phase** | M0 docs done; M1 in progress (app shell, fonts, age gate). M0 model benchmarks deferred: no Android test phone yet |
-| **Last updated** | 10 Dec 2026 |
-| **Next step** | M1: encrypted SQLite (SQLCipher) + Drizzle schema, migration, seed data |
+| **Phase** | M0 docs done; M1 in progress (app shell, fonts, age gate, encrypted DB and schema). M0 model benchmarks deferred: no Android test phone yet |
+| **Last updated** | 12 Dec 2026 |
+| **Next step** | M1: run the encrypted DB on a dev build and confirm `sqlite3` can't open the file; then seed data, repository functions, soft delete helpers |
 
 ## Notes for whoever picks this up
 
 - Expo SDK 58, React Native 0.88, Expo Router. Screens live in `src/app/`; `@/*` maps to `src/*`.
 - Read `AGENTS.md` before touching Expo APIs: use `npx expo install`, check versioned docs, never hand-edit `android/`/`ios/`.
 - `.npmrc` sets `legacy-peer-deps=true` because ESLint install hit a `react-dom` peer conflict. Revisit when upgrading Expo.
-- `npm audit` shows 3 moderate issues; CI fails only on high.
+- `npm audit` shows 7 moderate issues (esbuild, minimatch in dev tooling) after `npm audit fix` on 1 Jan 2027 cleared 3 high ones; CI fails only on high. Do not use `--force`: it downgrades Expo to 52.
+- Database: change `src/db/schema.ts`, then `npm run db:generate` to write a new migration in `src/db/migrations/`. Never edit a migration that has shipped. Babel (`inline-import`) and Metro (`sql` extension) are configured so the `.sql` files bundle.
+- The DB only opens in a development build: SQLCipher isn't in Expo Go, and `getDb()` in `src/db/client.ts` throws rather than store data unencrypted. It opens on first call, not on import, so the root layout can show the error screen.
+- Tests: `npm test` runs `src/**/*.test.ts` with Node's built-in runner. Keep tested code free of React Native imports, or add Jest when that's needed.
 - Checks before any commit: `npm run lint`, `npm run typecheck`. Android bundle check: `npx expo export --platform android --output-dir dist` (then delete `dist`).
 - No hex values in components: add colours to `src/theme/theme.ts`.
 - Fonts are embedded by the `expo-font` config plugin, so they only show in a development build (`npx expo run:android`); Expo Go falls back to the system font. Use `t.type.*` for text styles, which carry the font family.
@@ -78,3 +81,4 @@ Full checklist by milestone: [todo.md](todo.md).
 | 30 Nov 2026 | Added todo.md; moved task lists out of progress.md |
 | 30 Nov 2026 | Repo created; docs moved to `docs/`; Expo SDK 58 app shell with 4 tabs, theme tokens, ESLint, CI |
 | 10 Dec 2026 | Fonts embedded via `expo-font` plugin (Bricolage Grotesque 700, Mukta 400/700); 18+ age gate; shared `Button` component |
+| 12 Dec 2026 | Encrypted SQLite (SQLCipher, raw 256-bit key in `expo-secure-store`); Drizzle schema for all 18 tables; init migration; UUIDv7 ids; `npm test` in CI |

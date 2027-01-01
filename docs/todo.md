@@ -33,18 +33,20 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 - [ ] Expo dev build with the chosen ML runtime running one model (week-1 prototype)
 - [x] `theme.ts`: colour (light/dark), type scale, spacing, radius tokens
 - [ ] Subset fonts: Bricolage Grotesque, Mukta (Latin + Devanagari). Not done yet: the shipped Google Fonts files only cover Latin (Bricolage) and Latin + Devanagari (Mukta), about 0.9 MB for the 3 faces; revisit in the M6 size pass
-- [x] CI: ESLint, `tsc --noEmit`, `npm audit`, gitleaks (add Jest when first tests land)
+- [x] CI: ESLint, `tsc --noEmit`, `npm test` (Node's built-in test runner), `npm audit`, gitleaks
 - [ ] Pre-commit hook: gitleaks, lint
 - [ ] Dependabot or Renovate
 
 ## M1: Manual add, wardrobe grid, local DB
 
 ### Data layer
-- [ ] `expo-sqlite` with SQLCipher; key generated and stored in `expo-secure-store`
-- [ ] Drizzle schema matching [database.md §3](database.md#3-on-device-schema-sqlite)
-- [ ] `0001_init` migration, schema-version guard, pre-migration backup copy
+- [x] `expo-sqlite` with SQLCipher; key generated and stored in `expo-secure-store` (`src/db/client.ts`; refuses to run without SQLCipher)
+- [x] Drizzle schema matching [database.md §3](database.md#3-on-device-schema-sqlite) (`src/db/schema.ts`)
+- [x] Init migration (`src/db/migrations/0000_init.sql`; drizzle-kit numbers from 0000), run by `useMigrations` in the root layout
+- [ ] Schema-version guard and pre-migration backup copy
 - [ ] Seed data: `occasions`, category taxonomy, `rules_config` v1, `festival_events` (next 2 years)
-- [ ] UUIDv7 ids, `created_at`/`updated_at`, soft delete helpers
+- [x] UUIDv7 ids, `created_at`/`updated_at` helpers (`newId`, `nowIso` in `src/db/client.ts`)
+- [ ] Soft delete helpers
 - [ ] Repository functions for items and garment units (parameterised queries only)
 - [ ] Verify DB file can't be opened with plain `sqlite3`
 
