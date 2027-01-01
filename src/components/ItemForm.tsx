@@ -82,7 +82,7 @@ export function ItemForm({ imageUri, item, submitLabel, busy = false, onSubmit }
       automaticallyAdjustKeyboardInsets
       contentContainerStyle={{ padding: t.space.screen, paddingBottom: t.space.xxl + insets.bottom, gap: t.space.xl }}
     >
-      <Image source={imageUri} contentFit="contain" style={{ width: '100%', height: 240 }} accessibilityLabel="Your photo" />
+      <Image source={imageUri} cachePolicy="memory" contentFit="contain" style={{ width: '100%', height: 240 }} accessibilityLabel="Your photo" />
       <Field title="Type">
         {Object.values(CATEGORIES).flat().map((c) => (
           <Chip key={c} label={label(c)} selected={c === category} onPress={() => setCategory(c)} />

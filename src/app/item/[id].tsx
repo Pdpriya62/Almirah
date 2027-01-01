@@ -79,6 +79,7 @@ export default function ItemDetail() {
     <ScrollView contentContainerStyle={{ padding: t.space.screen, paddingBottom: t.space.xxl + insets.bottom, gap: t.space.lg }}>
       <Image
         source={itemImageUri(item.cutoutPath)}
+        cachePolicy="memory" // the default leaves a copy on disk after the item is deleted
         contentFit="contain"
         style={{ width: '100%', height: 320 }}
         accessibilityLabel={spokenLabel(item)}

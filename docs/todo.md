@@ -78,7 +78,7 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 - [ ] SetTile for composite units
 
 ### Me
-- [ ] Privacy centre: storage used, Delete all data (wipe rows, cutouts, hashes, `almari.backup.db`; rotate key)
+- [x] Privacy centre: storage used, Delete all data (wipe rows, cutouts, hashes, `almari.backup.db`; rotate key)
 
 ### Tests
 - [x] Repository and migration tests (`src/db/db.test.ts`)
@@ -88,15 +88,16 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 ## M2: Rule engine and Today
 
 ### Engine (`src/engine/`)
-- [ ] Hard filters: formality range, weather, season, archived, anchor
-- [ ] Slot templates: Western, kurta set, saree, lehenga, menswear ethnic
-- [ ] Rules returning value in [-1, 1] plus reason fragment: colour harmony, colour count, pattern mixing, statement piece, formality match, shoe/bag, metal, weather fit, freshness, taste
-- [ ] Weighted scoring from `rules_config`
-- [ ] Diversity and 7-day recency penalty
-- [ ] Top-N shortlist
-- [ ] Deterministic reason text templates
-- [ ] Partial outfits when a slot is missing, with prompt to add it
-- [ ] Golden-file tests for the engine
+- [x] Hard filters: formality range, weather, season, archived, anchor (`src/engine/suggest.ts`)
+- [x] Slot templates: Western, kurta set, saree, lehenga, menswear ethnic (`src/engine/slots.ts`)
+- [x] Rules returning value in [-1, 1] plus reason fragment (`src/engine/rules.ts`): colour harmony, colour count, pattern mixing, statement piece, formality match, shoe/bag, metal, weather fit, Indian pairing, freshness
+- [ ] Taste rule (needs feedback from the Today screen)
+- [x] Weighted scoring from `rules_config`
+- [x] Diversity and 7-day recency penalty
+- [x] Top-N shortlist
+- [x] Deterministic reason text templates
+- [x] Prompt to add a missing slot
+- [x] Golden tests for the engine (`src/engine/engine.test.ts`, run against the shipped seed rules)
 
 ### Weather
 - [ ] Open-Meteo client, coords rounded to 2 decimals
@@ -104,10 +105,14 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [database](database
 - [ ] Coarse location permission optional; manual city entry
 
 ### Today screen (S5, S6)
-- [ ] Occasion chips, weather line (editable)
-- [ ] OutfitHero plus two smaller alternatives
-- [ ] SwatchStrip and ReasonLine components
-- [ ] Wear this (wear log + wear_log_items + item wear counts), Swap an item, Not for me with reason chips
+- [x] Occasion chips (last used one is remembered)
+- [ ] Weather line (editable); also pass weather and season to the engine
+- [x] Large outfit plus two smaller alternatives; tap one to make it the large one
+- [x] SwatchStrip and reason line
+- [x] Wear this (wear log + wear_log_items + item wear counts)
+- [ ] Undo a logged outfit
+- [ ] Swap an item, Not for me with reason chips
+- [ ] Check the Today screen on a device
 - [ ] Outfit detail with "Why it works" tips, Save
 - [ ] Anchor mode: "Build around…" picker
 - [ ] Surprise me: shuffle a valid outfit, still with swatch strip and reason line

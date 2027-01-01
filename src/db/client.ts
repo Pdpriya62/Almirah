@@ -1,6 +1,7 @@
 // Encrypted on-device database (docs/database.md §5, security.md §3.1).
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { getRandomBytes } from 'expo-crypto';
+import { File, Paths } from 'expo-file-system';
 import * as SecureStore from 'expo-secure-store';
 import { backupDatabaseSync, deleteDatabaseSync, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { uuidv7 } from '@/lib/uuidv7';
@@ -85,5 +86,18 @@ let db: ReturnType<typeof connect> | undefined;
 
 // Opened on first call, not on import, so the root layout can catch a failure and show it.
 export const getDb = () => (db ??= connect());
+
+const dbFiles = () => [BACKUP_NAME, DB_NAME].map((name) => new File(Paths.document, 'SQLite', name));
+
+export const databaseSize = () => dbFiles().reduce((sum, file) => sum + file.size, 0);
+
+// Reload the app afterwards: the next open makes a new key and an empty database.
+// The key goes last. Without it, a leftover database file could never be opened again.
+export async function deleteDatabase() {
+  db?.$client.closeSync();
+  db = undefined;
+  for (const file of dbFiles()) if (file.exists) deleteDatabaseSync(file.name);
+  await SecureStore.deleteItemAsync(KEY_NAME, KEY_OPTS);
+}
 
 export const newId = () => uuidv7(Date.now(), getRandomBytes(10));

@@ -385,7 +385,7 @@ create policy "own rows: delete" on public.items
 | Server data | Deleted immediately on account deletion; backups purge within 30 days |
 | LLM requests | Not stored by the backend beyond transient request handling |
 
-**Delete all data** (Privacy centre): drops all tables' rows, removes the cutout directory and hash table, rotates the database key. **Delete account** additionally calls `DELETE /v1/account`.
+**Delete all data** (Privacy centre): deletes the photo folder, image caches, the database file with its backup, and the database key. The app then reloads with a new key and an empty database. The 18+ answer is kept, so an under-18 answer can't be reset. **Delete account** additionally calls `DELETE /v1/account`.
 
 ## 9. Seed data
 

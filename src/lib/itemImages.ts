@@ -14,6 +14,12 @@ export function deleteItemImages(...names: string[]) {
   names.forEach((name) => remove(new File(dir(), name)));
 }
 
+export const itemImagesSize = () => dir().size ?? 0;
+
+export function deleteAllItemImages() {
+  if (dir().exists) dir().delete();
+}
+
 // The picker leaves the full original, with EXIF, in our cache as well as the cropped copy it returns.
 // Clears its whole cache folder; never touches the user's gallery.
 export function discardPicked() {

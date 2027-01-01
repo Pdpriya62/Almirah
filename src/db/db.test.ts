@@ -79,6 +79,7 @@ test('items: create, filter, update, soft delete', () => {
   repo.createItem(db, item('b', { category: 'jeans', lastWornAt: new Date().toISOString() }));
   repo.createItem(db, item('c', { status: 'archived', lastWornAt: '2020-01-01T00:00:00.000Z' }));
   assert.deepEqual(ids(repo.listItems(db)), ['a', 'b']);
+  assert.equal(repo.countItems(db), 3);
   assert.deepEqual(ids(repo.listItems(db, { categories: ['jeans'] })), ['b']);
   assert.deepEqual(ids(repo.listItems(db, { categories: [] })), []);
   assert.deepEqual(ids(repo.listItems(db, { unwornDays: 60 })), ['a']);
@@ -86,6 +87,7 @@ test('items: create, filter, update, soft delete', () => {
 
   assert.equal(repo.updateItem(db, 'a', { name: 'Blue kurta' }).name, 'Blue kurta');
   repo.deleteItem(db, 'a');
+  assert.equal(repo.countItems(db), 2);
   assert.equal(repo.getItem(db, 'a'), undefined);
   assert.deepEqual(ids(repo.listItems(db)), ['b']);
   assert.ok(db.select().from(schema.items).all().find((i) => i.id === 'a')?.deletedAt);
@@ -127,4 +129,39 @@ test('units: group items, split on delete, roll back on failure', () => {
   assert.equal(repo.getUnit(db, 'u'), undefined);
   assert.equal(repo.getItem(db, 'saree')?.unitRole, null);
   assert.equal(repo.listItems(db).length, 2);
+});
+
+test('wearing an outfit logs it once a day and counts each item', () => {
+  const db = setup();
+  const picked = ['a', 'b'].map((id) => ({ slot: id === 'a' ? 'kurta' : 'bottom', item: repo.createItem(db, item(id)) }));
+  repo.createItem(db, item('c'));
+  const { version } = repo.getRules(db);
+  const outfit = { template: 'kurta_set', picked, missing: [], score: 2, reasons: [{ rule: 'metal' as const, text: 'Why.' }] };
+  const wear = (n: number, now: Date) =>
+    repo.logWear(db, { id: `w${n}`, outfitId: `o${n}`, outfit, occasionId: 'puja', rulesVersion: version, now });
+  const morning = new Date(2027, 0, 2, 0, 30); // local time: still 1 January in UTC for India
+
+  wear(1, morning);
+  wear(2, new Date(2027, 0, 2, 20));
+  assert.equal(repo.getItem(db, 'a')?.wearCount, 1);
+  assert.equal(repo.getItem(db, 'a')?.lastWornAt, morning.toISOString());
+  assert.equal(repo.getItem(db, 'c')?.wearCount, 0);
+  assert.deepEqual(repo.wornOn(db, '2027-01-02'), [repo.outfitKey(['b', 'a'])]);
+  assert.equal(db.select().from(schema.outfits).all().length, 1);
+
+  wear(3, new Date(2027, 0, 3, 9));
+  assert.equal(repo.getItem(db, 'b')?.wearCount, 2);
+  // A failed log must leave nothing behind.
+  assert.throws(() => wear(3, new Date(2027, 0, 4, 9)));
+  assert.equal(repo.getItem(db, 'b')?.wearCount, 2);
+  assert.deepEqual(repo.wornOn(db, '2027-01-04'), []);
+});
+
+test('occasions keep their order; settings overwrite', () => {
+  const db = setup();
+  assert.deepEqual(repo.listOccasions(db).map((o) => o.key).slice(0, 3), ['college', 'office', 'casual']);
+  assert.equal(repo.getSetting(db, 'occasion'), undefined);
+  repo.setSetting(db, 'occasion', 'puja');
+  repo.setSetting(db, 'occasion', 'office');
+  assert.equal(repo.getSetting(db, 'occasion'), 'office');
 });

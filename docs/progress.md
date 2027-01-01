@@ -10,9 +10,9 @@ Related: [prd](prd.md) · [architecture](architecture.md) · [security](security
 
 | | |
 |---|---|
-| **Phase** | M0 docs done; M1 in progress (app shell, fonts, age gate, encrypted DB and schema, seed data, repository). M0 model benchmarks deferred: no Android test phone yet |
-| **Last updated** | 1 Jan 2027 |
-| **Next step** | M1: decide Q7 (background removal), then bulk import, colour extraction, starter basics, Delete all data |
+| **Phase** | M0 docs done; M1 in progress (manual add, wardrobe and Delete all data work); M2 started (outfit engine, Today screen). M0 model benchmarks deferred: no Android test phone yet |
+| **Last updated** | 2 Jan 2027 |
+| **Next step** | M2: check Today on a device, then weather, Swap and Not for me. M1: decide Q7 (background removal), then bulk import, colour extraction, starter basics |
 
 ## Notes for whoever picks this up
 
@@ -38,8 +38,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done
 | Milestone | Outcome | Status |
 |---|---|---|
 | M0 | Docs, design tokens, model benchmarks on 100 sample photos | 🟨 |
-| M1 | Manual add, wardrobe grid, local DB | ⬜ |
-| M2 | Rule engine plus Today screen (no ML scan yet) | ⬜ |
+| M1 | Manual add, wardrobe grid, local DB | 🟨 |
+| M2 | Rule engine plus Today screen (no ML scan yet) | 🟨 |
 | M3 | Gallery scan, segmentation, confirm deck | ⬜ |
 | M4 | Indian wear taxonomy and rules, composite units | ⬜ |
 | M5 | Gap finder, fix-my-outfit | ⬜ |
@@ -85,3 +85,5 @@ Full checklist by milestone: [todo.md](todo.md).
 | 12 Dec 2026 | Encrypted SQLite (SQLCipher, raw 256-bit key in `expo-secure-store`); Drizzle schema for all 18 tables; init migration; UUIDv7 ids; `npm test` in CI |
 | 1 Jan 2027 | Seed migration (occasions, 2027-2028 festivals, rules v1); category taxonomy; item and set repository with soft delete; downgrade guard and encrypted pre-migration backup (both checked on an Android 16 emulator); DB open errors show a screen; Expo packages updated |
 | 1 Jan 2027 | Manual add (camera or picker), edit form, wardrobe grid with filters, item detail with archive and delete; microphone permission blocked; whole flow checked on an Android 16 emulator, light and dark |
+| 2 Jan 2027 | Delete all data on the Me tab, and no photo copies left in the image cache after deleting an item (both checked on an Android 16 emulator) |
+| 2 Jan 2027 | Outfit engine in `src/engine/`; Today screen with occasions, three outfits, reasons and Wear this (tests only, not yet checked on a device) |

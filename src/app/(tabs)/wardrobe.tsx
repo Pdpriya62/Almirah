@@ -69,6 +69,7 @@ export default function Wardrobe() {
             >
               <Image
                 source={itemImageUri(item.thumbPath)}
+                cachePolicy="memory" // the default leaves a copy on disk after the item is deleted
                 recyclingKey={item.id}
                 contentFit="contain"
                 style={{ width: '100%', aspectRatio: 3 / 4 }}
